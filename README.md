@@ -17,7 +17,7 @@ The app fetches data from the **GitHub REST API** and displays repositories in a
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category         | Tools / Libraries                     |
 | ---------------- | ------------------------------------- |
@@ -29,7 +29,7 @@ The app fetches data from the **GitHub REST API** and displays repositories in a
 
 ---
 
-## 📦 Installation & Setup
+## Installation & Setup
 
 ```bash
 # Clone this repository
