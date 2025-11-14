@@ -8,11 +8,21 @@ export default function RepoList() {
 
     const observer = useRef<IntersectionObserver | null>(null);
 
+    // Used to track last repo card in the list
+    // The last card becomes a trigger point for the infinite scrolling
+
+    // The reason useCallback is used here is because:
+    // 1. We don't want to React to render duplicate observers
+    //    which could lead to multiple API calls
+    // Using useCallback here ensures that the observer is cleanly disconnected and connected once
     const lastRepoRef = useCallback(
         (node: HTMLDivElement | null) => {
             if (loading) return;
             if (observer.current) observer.current.disconnect();
             observer.current = new IntersectionObserver((entries) => {
+                // This observers the last repo card
+                // When the last repo card is visible on screen, and there are more data (from API hook)
+                // It will trigger the setPage state to add 1 page
                 if (entries[0].isIntersecting && hasMore) {
                     setPage((prev) => prev + 1);
                 }

@@ -11,6 +11,8 @@ export function useFetchRepos(page: number) {
     const [hasMore, setHasMore] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
+    // Set of fetched pages ensures we never load the same page more than once.
+    // Even if scrolling triggers repetitive requests, the Set stops duplicates instantly and keeps the data clean and efficient.
     const fetchedPages = useRef<Set<number>>(new Set());
     const debounceTimeout = useRef<number | null>(null);
 
@@ -22,6 +24,9 @@ export function useFetchRepos(page: number) {
             clearTimeout(debounceTimeout.current);
         }
 
+        // Debounce used so that if the observer were to fire multiple times rapidly
+        // debounce collapses them into one API request.
+        // This avoids unnecessary network traffic and prevents hitting GitHub’s 429 rate limit
         debounceTimeout.current = window.setTimeout(async () => {
             setLoading(true);
             setError(null);
